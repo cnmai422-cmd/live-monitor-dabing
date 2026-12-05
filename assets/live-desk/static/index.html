@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="__CSRF_TOKEN__">
+  <title>直播采集台 · Live Desk</title>
+  <link rel="stylesheet" href="/style.css?v=20261206-compact-restored">
+  <script src="/app.js?v=20261206-compact-restored" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="直播采集台首页" title="直播采集台首页"><span class="brand-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 21V11l10-6 10 6v10l-10 6-10-6Z" stroke="currentColor" stroke-width="1.5"/><path d="m12 11 10 5-10 5V11Z" fill="currentColor"/></svg></span><span class="brand-wordmark"><span class="brand-name">直播采集台</span><small>LIVE DESK / LOCAL</small></span></a>
+  <div class="nav-caption">WORKSPACE <span>工作空间</span></div>
+  <nav>
+    <button class="nav active" data-view="overview"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>采集总览</button>
+    <button class="nav" data-view="recordings"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="m10 9 5 3.5-5 3.5V9ZM7 2h10"/></svg></span>录制素材<span class="nav-count" id="nav-recordings">0</span></button>
+    <button class="nav" data-view="comments"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg></span>评论与数据</button>
+    <button class="nav" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3H9Z"/><circle cx="12" cy="12" r="3"/></svg></span>运行设置</button>
+  </nav>
+  <div class="sidebar-note"><span class="small-dot"></span> 本地工作空间<p>录像和数据保存在本机<br>保持程序运行即可持续监控</p></div>
+  <div class="sidebar-foot">LIVE DESK STUDIO<span>本地版</span></div>
+</aside>
+<div class="workspace">
+  <header><div class="breadcrumb">工作空间 <span>/</span> <strong id="breadcrumb-title">采集总览</strong></div><div class="header-right"><span class="connection" id="connection">连接中</span><span id="clock"></span></div></header>
+  <main>
+    <section id="view-overview" class="view">
+      <div class="page-heading overview-heading">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="signal-dot"></span> LIVE DESK <span class="eyebrow-divider">/</span> 本地直播采集工作台</div>
+          <h1>把每场直播，<br><span>变成可用素材。</span></h1>
+          <p>监控开播、保存原画、记录互动。<br>从直播现场，直接走到可回看、可定位、可导出的素材。</p>
+          <div class="hero-actions"><button class="primary" id="add-account">＋ 添加监控账号</button><span class="hero-tag">抖音 / 快手 · 本地保存</span></div>
+        </div>
+        <div class="holo-stage depth-scene" aria-hidden="true">
+          <div class="scene-rig">
+            <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div><div class="scene-beam"></div><div class="scene-floor"></div><div class="scene-floor-line"></div><div class="scene-data-track"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scene-monitor"><div class="monitor-top"><span><i></i> CAPTURE ENGINE</span><b>LOCAL</b></div>
+              <div class="scene-wave"><span class="scan-light"></span><svg viewBox="0 0 280 76" fill="none"><path d="M0 39h24l9-10 9 26 11-45 12 58 11-40 11 12h23l9-18 11 30 10-17h21l9-30 12 59 12-43 11 17h20l10-11 9 12h27" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="monitor-footer"><span><strong id="scene-recordings">—</strong> 正在录制</span><span id="scene-mode">等待连接</span></div>
+            </div>
+            <div class="scene-lens"><div class="lens-rim"><div class="lens-glass"><span>▶</span></div></div><i></i></div>
+            <div class="scene-chip"><span class="small-dot"></span> VIDEO + COMMENTS + TIME <b>↗</b></div>
+          </div>
+          <span class="scene-coordinate">LIVE DESK STUDIO / 01</span>
+        </div>
+      </div>
+      <div class="workspace-commandbar"><div><span class="small-dot"></span><span id="workspace-status">正在读取工作空间…</span></div><div class="command-actions"><span id="disk-status" class="disk-status" title="本地录像磁盘的实际可用空间"></span><button class="text-button" id="refresh-state">↻ 刷新状态</button><button class="depth-toggle" id="focus-toggle" type="button" aria-pressed="false" title="收起介绍与历史内容，专注当前录制">▣ 专注录制</button><button class="depth-toggle" id="depth-toggle" type="button" aria-pressed="true" title="切换空间视差与立体效果">◈ 3D 立体</button><button class="danger-button" id="stop-all" type="button" disabled>Ⅱ 停止全部</button></div></div>
+      <div class="capture-pipeline" aria-label="实时采集链路">
+        <button data-pipeline="service" class="pipeline-step"><span class="pipeline-icon">◎</span><span><small>01 / SERVICE</small><strong>采集服务</strong><em id="pipeline-service">正在连接…</em></span><i></i></button>
+        <button data-pipeline="video" class="pipeline-step"><span class="pipeline-icon">▷</span><span><small>02 / RECORD</small><strong>画面写入</strong><em id="pipeline-video">等待状态</em></span><i></i></button>
+        <button data-pipeline="chat" class="pipeline-step"><span class="pipeline-icon">≋</span><span><small>03 / INTERACTION</small><strong>互动消息</strong><em id="pipeline-chat">等待状态</em></span><i></i></button>
+        <button data-pipeline="archive" class="pipeline-step"><span class="pipeline-icon">▧</span><span><small>04 / LIBRARY</small><strong>素材归档</strong><em id="pipeline-archive">等待状态</em></span><i></i></button>
+      </div>
+      <div id="capture-health" class="capture-health hidden" role="status"></div>
+      <nav class="section-nav" aria-label="总览分区导航">
+        <a href="#zone-summary"><span>01</span> 数据总览</a><a href="#zone-live"><span>02</span> 正在录制</a><a href="#zone-accounts"><span>03</span> 账号管理</a><a href="#zone-activity"><span>04</span> 运行动态</a><a href="#zone-library"><span>05</span> 最近素材</a>
+      </nav>
+      <section id="zone-summary" class="overview-zone summary-zone" aria-labelledby="summary-zone-title">
+        <div class="zone-heading"><div><h2 id="summary-zone-title"><span class="zone-number">01</span> 数据总览</h2><p>快速了解账号规模、录制状态与素材积累</p></div><span class="zone-tag">工作空间概况</span></div>
+      <div class="summary-grid">
+        <article class="summary"><div class="summary-label">监控账号 <span>◎</span></div><div class="summary-number" id="stat-accounts">0</div><small id="stat-platforms">抖音 / 快手双平台</small></article>
+        <article class="summary"><div class="summary-label">正在录制 <span class="red">●</span></div><div class="summary-number" id="stat-recording">0<span>场</span></div><small>检测到开播后自动开始</small></article>
+        <article class="summary"><div class="summary-label">已存素材 <span>▣</span></div><div class="summary-number" id="stat-storage">0<span>MB</span></div><small id="stat-sessions">0 场直播已归档</small></article>
+        <article class="summary"><div class="summary-label">采集评论 <span>☷</span></div><div class="summary-number" id="stat-comments">0</div><small>附带采集时间与录像偏移</small></article>
+      </div>
+      </section>
+      <section id="zone-live" class="overview-zone live-zone" aria-labelledby="live-zone-title">
+        <div class="zone-heading"><div><h2 id="live-zone-title"><span class="zone-number">02</span> 正在录制</h2><p>查看当前录制进度，直接回放已保存的画面</p></div><span class="zone-tag">实时任务</span></div>
+      <div id="monitor-notice" class="monitor-notice" aria-live="polite"></div>
+      <section id="live-recordings" class="live-recordings hidden" aria-label="当前录制"></section>
+      <div id="live-zone-empty" class="zone-empty">正在读取录制状态…</div>
+      </section>
+      <div class="content-grid">
+        <section id="zone-accounts" class="panel account-panel overview-zone" aria-labelledby="accounts-zone-title"><div class="panel-heading"><div><h2 id="accounts-zone-title"><span class="zone-number">03</span> 账号管理 <span id="account-count" class="count">0</span></h2><p>添加与筛选直播间，在这里开始、暂停或编辑监控</p></div></div>
+          <div class="account-toolbar"><input id="account-search" type="search" placeholder="搜索主播或直播间" aria-label="搜索监控账号"><select id="platform-filter" aria-label="筛选平台"><option value="all">全部平台</option><option value="douyin">抖音</option><option value="kuaishou">快手</option><option value="demo">模拟测试</option></select><select id="status-filter" aria-label="筛选状态"><option value="all">全部状态</option><option value="recording">正在录制</option><option value="active">监控已开启</option><option value="paused">待启动 / 已暂停</option><option value="error">采集异常</option></select><button id="clear-filters" class="text-button" type="button" title="清除账号搜索与筛选">重置</button></div>
+          <div class="table-scroll"><table class="account-table"><thead><tr><th>主播 / 直播间</th><th>监控状态</th><th>录制与采集</th><th class="right">操作</th></tr></thead><tbody id="accounts-body"></tbody></table></div>
+          <div id="accounts-empty" class="empty"><div class="empty-symbol">◎</div><h3>添加你的第一个直播间</h3><p>粘贴抖音或快手直播间地址，<br>开播后自动录制并建立素材档案。</p><button class="secondary" id="empty-add">＋ 添加监控账号</button><button class="text-button" id="demo-button">用 60 秒本地模拟信号测试流程 →</button></div>
+          <div id="account-fold" class="account-fold hidden"><span id="account-fold-summary"></span><button id="account-fold-toggle" class="secondary" type="button" aria-controls="accounts-body" aria-expanded="false">展开全部账号 ⌄</button></div>
+          <div class="panel-footer"><span class="small-dot"></span> 默认每 30 秒检测一次，可按账号调整 <span class="muted">仅在监控开启时自动录制</span></div>
+        </section>
+        <section id="zone-activity" class="panel activity-panel overview-zone" aria-labelledby="activity-zone-title"><div class="panel-heading"><div><h2 id="activity-zone-title"><span class="zone-number">04</span> 运行动态</h2><p>查看采集事件、连接情况与异常提示</p></div><span class="live-label">实时</span></div><div id="events" class="events"></div></section>
+      </div>
+      <section id="zone-library" class="panel recent-panel overview-zone" aria-labelledby="library-zone-title"><div class="panel-heading"><div><h2 id="library-zone-title"><span class="zone-number">05</span> 最近素材</h2><p>已保存的直播场次，从这里播放录像或查看数据</p></div><button class="text-button" data-go="recordings">打开素材库 ↗</button></div><div id="recent-sessions"></div></section>
+    </section>
+    <section id="view-recordings" class="view hidden"><div class="page-heading"><div><div class="eyebrow">RECORDING LIBRARY</div><h1>录制素材</h1><p>查看场次、下载录像分段，导出评论与统计。</p></div></div><section class="panel"><div class="panel-heading"><h2>场次档案</h2><input id="session-search" type="search" placeholder="搜索主播或场次" aria-label="搜索场次"></div><div id="all-sessions"></div><div class="library-pager"><span id="library-count">正在读取场次…</span><div><button class="secondary" id="library-prev">上一页</button><button class="secondary" id="library-next">下一页</button></div></div></section></section>
+    <section id="view-comments" class="view hidden"><div class="page-heading"><div><div class="eyebrow">COMMENTS & INSIGHTS</div><h1>看见直播背后的数据</h1><p>选择直播场次，查看在线人数、点赞、累计观看与评论时间轴。</p></div></div><section class="panel"><div class="panel-heading"><h2>选择直播场次</h2></div><div id="comment-sessions"></div></section><div class="notice">弹幕采集只记录观众聊天消息，不把系统提示、进场和礼物算成弹幕。每条保留接收时间与录像偏移，可导出分段映射和 AI 时间包；时间受网络与播放延迟影响。</div></section>
+    <section id="view-settings" class="view hidden"><div class="page-heading"><div><div class="eyebrow">LOCAL RUNTIME</div><h1>运行设置</h1><p>检查采集依赖与本地存储位置。</p></div></div><section class="panel settings-panel"><h2>运行环境</h2><div id="health-items"></div><h2>数据存储</h2><code id="data-dir"></code><p>每场直播独立保存录像分段、comments.csv、metrics.csv 和 session.json。账号与登录信息仅保存在本机 data 目录。</p><h2>采集说明</h2><p>添加账号时默认勾选「添加后立即开始监控」。取消勾选时，仅保存账号，需要点击「开始监控」。若平台要求登录，先暂停账号，再点击「登录」，在弹出的专用浏览器中完成登录并关闭窗口，然后开始监控。</p><p>录像以 TS 分段保存，降低异常中断带来的损失。暂停监控会结束当前场次；恢复监控后若正在直播，会建立新场次。断流后自动重试。平台未返回的指标显示「—」。</p><p>评论网页结构可能变化。可在账号编辑的高级设置中调整 CSS 评论选择器。工具不发送评论、不点赞，也不绕过验证码；需要验证时在登录窗口手动完成。</p><p>退出请在运行终端按 Ctrl+C，等待「保存数据」结束。工具运行期间请保持电脑唤醒；关闭网页不停止采集，退出程序会停止采集。</p></section></section>
+    <footer class="main-footer">LIVE DESK <span>本地采集 · 按场次归档 · 随时导出</span><span id="refresh-time"></span></footer>
+  </main>
+</div>
+<dialog id="account-dialog"><form id="account-form"><div class="dialog-heading"><div><div class="eyebrow">MONITOR ACCOUNT</div><h2 id="form-title">添加监控账号</h2></div><button type="button" class="icon-button" data-close="account-dialog" aria-label="关闭">×</button></div><input type="hidden" name="id"><label>直播平台<select name="platform"><option value="douyin">抖音</option><option value="kuaishou">快手</option></select></label><label>账号备注<input name="name" required maxlength="80" placeholder="例如：麦子的音乐现场"></label><label>直播间地址<input name="url" type="url" required placeholder="https://live.douyin.com/123456789"><small>请填写电脑端完整直播间链接。短分享链接、昵称和抖音号不作为房间地址。</small></label><div class="form-row"><label>检测间隔（秒）<input name="interval" type="number" min="10" max="3600" value="30" required></label><label>录像分段（分钟）<input name="segment_minutes" type="number" min="1" max="180" value="30" required></label></div><div class="form-row"><label>录制画质<select name="quality"><option value="OD">原画优先</option><option value="UHD">超清</option><option value="HD">高清</option><option value="SD">标清</option></select></label><label class="checkbox-label"><input name="comments" type="checkbox" checked> 同时采集评论</label></div><label id="start-option" class="start-option"><input name="start_after_save" type="checkbox" checked><span><strong>添加后立即开始监控</strong><small>勾选后开播会自动录制；取消勾选则仅保存账号。</small></span></label><details><summary>高级设置 · Cookie 与评论选择器</summary><label>平台 Cookie（可选）<textarea name="cookie" rows="2" placeholder="留空使用已保存的登录信息；也可通过账号的「登录」按钮保存"></textarea></label><label>评论元素 CSS 选择器（可选）<input name="comment_selector" placeholder="留空使用该平台默认选择器"></label><label class="checkbox-label"><input name="clear_cookie" type="checkbox"> 清除已保存的 Cookie</label><small>Cookie 属于敏感登录信息，仅保存在本机。不要分享 data 目录。</small></details><div class="form-error" id="form-error"></div><div class="dialog-actions"><button type="button" class="secondary" data-close="account-dialog">取消</button><button class="primary" type="submit">保存账号</button></div></form></dialog>
+<dialog id="session-dialog" class="wide-dialog"><div class="dialog-heading"><div><div class="eyebrow">SESSION ARCHIVE</div><h2 id="detail-title">直播场次</h2><p id="detail-meta"></p></div><button class="icon-button" data-close="session-dialog" aria-label="关闭">×</button></div><div id="detail-body"></div></dialog>
+<div id="toast" role="status" class="toast hidden"></div>
+</body></html>
