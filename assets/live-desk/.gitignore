@@ -1,0 +1,12 @@
+.venv/
+data/
+service/
+__pycache__/
+.bootstrap/
+.cache/
+.python/
+.bin/
+.browsers/
+build-macos/
+dist/
+preview*.png
